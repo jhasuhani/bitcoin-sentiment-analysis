@@ -73,9 +73,7 @@ All generated charts are available in the `output_charts` folder.
 
 ## How to Run
 
-```bash
 python analysis.py
-```
 
 ## Output
 

@@ -38,10 +38,7 @@ print("=" * 60)
 print("  BITCOIN SENTIMENT vs TRADER PERFORMANCE ANALYSIS")
 print("=" * 60)
 
-
-# ─────────────────────────────────────────────────────────────
-# STEP 1: LOAD FEAR & GREED INDEX
-# ─────────────────────────────────────────────────────────────
+# LOAD FEAR & GREED INDEX
 
 def load_fear_greed():
     print("\n[1/5] Fetching Fear & Greed Index from API...")
@@ -90,10 +87,7 @@ def generate_sample_fg():
     df["fg_label"] = df["fg_value"].apply(classify)
     return df
 
-
-# ─────────────────────────────────────────────────────────────
-# STEP 2: LOAD TRADER DATA
-# ─────────────────────────────────────────────────────────────
+#  LOAD TRADER DATA
 
 def load_trader_data():
     csv_path = "historical_data.csv"
@@ -118,9 +112,7 @@ def load_trader_data():
         raise FileNotFoundError("historical_data.csv not found")
 
 
-# ─────────────────────────────────────────────────────────────
-# STEP 3: MERGE DATASETS
-# ─────────────────────────────────────────────────────────────
+# MERGE DATASETS
 
 def merge_data(trades_df, fg_df):
     print("\n[3/5] Merging datasets...")
@@ -143,10 +135,7 @@ def merge_data(trades_df, fg_df):
     print(f"   Merged successfully. {len(merged)} total trades.")
     return merged
 
-
-# ─────────────────────────────────────────────────────────────
-# STEP 4: ANALYSIS
-# ─────────────────────────────────────────────────────────────
+#  ANALYSIS
 
 def run_analysis(df):
     print("\n[4/5] Running analysis...")
@@ -197,15 +186,12 @@ def run_analysis(df):
     print("   Analysis complete.")
     return results
 
-
-# ─────────────────────────────────────────────────────────────
-# STEP 5: CHARTS
-# ─────────────────────────────────────────────────────────────
+# CHARTS
 
 def plot_all(df, results):
     print("\n[5/5] Generating charts...")
 
-    # ── Chart 1: Main Dashboard ──────────────────────────────
+    # Chart 1: Main Dashboard
     fig, axes = plt.subplots(2, 3, figsize=(18, 10))
     fig.suptitle(
         "Bitcoin Sentiment vs Hyperliquid Trader Performance",
@@ -313,7 +299,7 @@ def plot_all(df, results):
     plt.close()
     print(f"   Saved: {p1}")
 
-    # ── Chart 2: F&G Label Breakdown ─────────────────────────
+    #  Chart 2: F&G Label Breakdown 
     fig, axes = plt.subplots(1, 2, figsize=(16, 6))
     fig.suptitle(
         "Detailed Fear & Greed Label Analysis",
@@ -348,7 +334,7 @@ def plot_all(df, results):
     plt.close()
     print(f"   Saved: {p2}")
 
-    # ── Chart 3: Monthly PnL Trend ───────────────────────────
+    # Chart 3: Monthly PnL Trend
     monthly = results["monthly"]
     fig, ax = plt.subplots(figsize=(16, 5))
     for col in monthly.columns:
@@ -370,9 +356,7 @@ def plot_all(df, results):
     print(f"   Saved: {p3}")
 
 
-# ─────────────────────────────────────────────────────────────
 # STEP 6: FINAL REPORT
-# ─────────────────────────────────────────────────────────────
 
 def print_report(df, results):
     print("\n" + "=" * 60)
@@ -416,12 +400,7 @@ DATASET SUMMARY:
     print("  Charts saved in: output_charts/")
     print("  ANALYSIS COMPLETE!")
     print("=" * 60)
-
-
-# ─────────────────────────────────────────────────────────────
 # MAIN
-# ─────────────────────────────────────────────────────────────
-
 if __name__ == "__main__":
     fg_df     = load_fear_greed()
     trades_df = load_trader_data()
